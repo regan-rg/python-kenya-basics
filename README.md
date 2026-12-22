@@ -4,9 +4,12 @@ Introductory Python practice from my 180-day Data Analytics roadmap, applied to 
 
 ## Day 22 — Setup & First Code
 - **Environment:** Python 3.14.2, VS Code (`Python` & `Jupyter` extensions by Microsoft), Jupyter Notebook (`week4_python_basics.ipynb`)
-- **Screenshot:**
+- - **Screenshot:**
 
-[images/python-setup-hello.png]
+  ![Python setup and first code](images/python-setup-hello.png)
+
+
+
 
 - **What I practiced:**
   - `print()` and string concatenation (`+`)
