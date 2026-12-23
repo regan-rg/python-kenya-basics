@@ -2,18 +2,34 @@
 
 Introductory Python practice from my 180-day Data Analytics roadmap, applied to real Kenyan county data from Project 2 (Kenya Primary School Enrolment 2014).
 
-## Day 22 — Setup & First Code
-- **Environment:** Python 3.14.2, VS Code (`Python` & `Jupyter` extensions by Microsoft), Jupyter Notebook (`week4_python_basics.ipynb`)
-- - **Screenshot:**
+![Python setup and first code](images/python-setup-hello.png)
 
-  ![Python setup and first code](images/python-setup-hello.png)
+## Setup
+- **Python version:** `3.14.2` (kernel selected in Jupyter; `ipykernel` & `notebook` installed)
+- **VS Code extensions:** Python (`ms-python.python`) & Jupyter (Microsoft)
+- **How to open and run:** Open the `python-kenya-basics` folder in VS Code, open `week4_python_basics.ipynb`, confirm the top-right kernel is `Python 3.14.2`, and press the Play icon (`▷`) on each cell.
 
+## What I practised
+- `print()` output and `+` vs. comma spacing
+- Variables (20+ variables across `str`, `int`, `float`, `bool`, and calculated results)
+- Checking data types with `type()`
+- Assignment (`=`) vs. comparison (`==`, `>`)
+- Rounding display decimals with `round(value, 3)`
+- **Nyeri 2014 Excel-to-Python cross-check:** Boys `1.136`, Girls `1.233`, Total `1.182`, Gap `0.097` (exact match with Project 2 dashboard)
 
+  ![Nyeri 2014 cross-check](images/nyeri-check.png)
 
+## Errors I hit and what each taught me
+- `SyntaxError: unterminated string literal` → missing closing quote on a string
+- `NameError: name 'Print' is not defined` → Python is strictly case-sensitive (unlike Excel)
+- `NameError: name 'string' is not defined` → built-in check is `type()`, and the text type name is `str`
+- `TypeError` on `'National index: ' + 0.647` → Python won't silently convert numbers to text with `+` (use a comma in `print()`)
+- `SyntaxError: invalid decimal literal` on `2nd_county` → variable names can't start with a digit
+- `SyntaxError: invalid syntax` on `my city` → no spaces in variable names (use underscores)
+- `SyntaxError: invalid syntax` on `class` → `class` is a reserved Python keyword
+- No error, but a trap: `County = 'Kwale'` then `print(county)` still ran, because `county` (a different variable) was left in memory from an earlier cell
 
-- **What I practiced:**
-  - `print()` and string concatenation (`+`)
-  - Predict, then break it: `SyntaxError`, `NameError`, `TypeError`
-  - Core data types via `type()`: `str`, `int`, `float`, `bool`
-  - Assignment (`=`) vs comparison (`==`, `>`)
-  - 20 variable assignments using Project 2 national totals and retention indices (`round()` for floating-point display)
+## What I can do now
+- Set up a Jupyter notebook in VS Code and manage kernels
+- Store, check, and calculate real county-level indicators using Python variables and operators
+- Predict errors, read Python error messages, and cross-check Excel dashboard numbers in code
