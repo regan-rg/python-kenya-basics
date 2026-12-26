@@ -33,3 +33,12 @@ Introductory Python practice from my 180-day Data Analytics roadmap, applied to 
 - Set up a Jupyter notebook in VS Code and manage kernels
 - Store, check, and calculate real county-level indicators using Python variables and operators
 - Predict errors, read Python error messages, and cross-check Excel dashboard numbers in code
+
+## Day 23: Lists & Loops
+Notebook: [day23-lists-loops.ipynb](day23-lists-loops.ipynb)
+
+- Practised indexing, `len()`, duplicates, break-it error drills (`IndexError`, `IndentationError`, `SyntaxError`), and apostrophe handling (`Murang'a`).
+- Verified Excel vs. Python checks: 10 `"K"` counties (counter loop + collector list) and 8 `"M"` counties (written from a blank cell).
+- Completed Project 2 stretches: 7 Join retention indexes (`Sum: 5.031`, `Mean: 0.719`) and 14 negative-gap counties via parallel lists (`range(len(...))`).
+
+![Loop output listing the 10 K counties](images/k-loop-output.png)
