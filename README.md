@@ -42,3 +42,15 @@ Notebook: [day23-lists-loops.ipynb](day23-lists-loops.ipynb)
 - Completed Project 2 stretches: 7 Join retention indexes (`Sum: 5.031`, `Mean: 0.719`) and 14 negative-gap counties via parallel lists (`range(len(...))`).
 
 ![Loop output listing the 10 K counties](images/k-loop-output.png)
+
+### Reviewer Follow-up & Data Cleaning
+- Practiced indexing, slicing, `.remove()`, `zip()`, and `for` loops with `if`/`elif` conditions on Kenyan county data.
+- Cleaned a messy county list (`raw = [" Kisumu", "kiambu", "Kitui ", "KILIFI", "Kisumu", "Busia", ""]`) using `.strip().upper()` to standardize spacing and case before filtering:
+  - K county entries: **5** (`KISUMU`, `KIAMBU`, `KITUI`, `KILIFI`, `KISUMU`)
+  - Unique K counties: **4** (`KISUMU`, `KIAMBU`, `KITUI`, `KILIFI`)
+  - Blank entries flagged for clarification: **1**
+- Built and debugged an independent cleaning loop from scratch on a new `"N"` county list (`NYERI`, `NAIROBI`, `NAKURU`, 1 blank).
+- **Interpretation (Join retention indexes):** The 7-county mean (`0.719`) hides a wide spread from **Busia (`0.488`)** to **Kiambu (`1.032`)**, a gap of `0.544`. Removing Kiambu drops the mean of the other 6 counties to **`0.667`**, and the table alone doesn't explain the underlying causes of dropout or school-level access.
+- Confirmed `day23-lists-loops.ipynb` passes **Restart and Run All** cleanly.
+
+![Part C loop output](images/part-c-output.png)
