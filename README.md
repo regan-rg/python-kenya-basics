@@ -54,3 +54,27 @@ Notebook: [day23-lists-loops.ipynb](day23-lists-loops.ipynb)
 - Confirmed `day23-lists-loops.ipynb` passes **Restart and Run All** cleanly.
 
 ![Part C loop output](images/part-c-output.png)
+
+## Day 24: Conditions, Functions & Data Quality Checks (`day24-conditions-functions.ipynb`)
+
+**Recall & Guided Practice:**
+- Cold cleaning loop (`towns` + `litres`) using `zip(..., strict=True)`, `.strip().title()`, and `set()` → `Thika 500`, `Thika 250` (`2` valid records, `{'Thika'}`).
+- Confirmed `=` assigns values vs. `==` compares values (`True`/`False`), and `x = print("hi")` stores `None`.
+- Tested `depth_band(depth, limit=100)` edge cases (`100` → `"shallow"`, `101` → `"deep"`, `depth_band(80, limit=50)` → `"deep"`) and confirmed swapping `return` for `print()` leaves `label = None`.
+
+**5 Reusable Functions Built & Tested:**
+- `is_safe_ph(ph)`: returns `True` for `6.5 <= ph <= 8.5` (inclusive). Tested `6.4` (`False`), `6.5` (`True`), `8.5` (`True`), `8.6` (`False`).
+- `classify_county(pop)`: returns `"Urban"` (`>= 1,500,000`), `"Semi-Urban"` (`700,000`–`1,499,999`), or `"Rural"` (`< 700,000`). Tested boundaries `699999`, `700000`, `1499999`, and `1500000`.
+- `classify_retention(r)`: labels Join retention indexes as `"low"` (`< 0.6`), `"medium"` (`0.6`–`< 0.8`), or `"high"` (`>= 0.8`). Counts across the 7 Join counties (`[0.599, 0.488, 0.840, 0.759, 0.631, 1.032, 0.682]`): **Low: 2, Medium: 3, High: 2**.
+- `gap(boys, girls)`: returns `round(girls - boys, 3)` using general parameters inside the function. Verified on Nyeri (`1.136`, `1.233` → **`0.097`**).
+- `classify_yield(y)`: checks missing (`None` or `""`) **before** converting numeric text with `float()`, then flags negative values as `"invalid"`, `0` as `"dry"`, and positive values as `"working"`. On `[12, 0, -1, None, "7", 15.5, ""]`: **Missing: 2, Invalid: 1, Dry: 1, Working: 3**.
+
+**Break-It Checks (commented out for clean Restart and Run All):**
+- Function with no `return` (`test()`) → returns `None`.
+- Calling `classify_field()` with no argument → `TypeError: classify_field() missing 1 required positional argument: 'f'`.
+- Comparing `"7" > 0` → `TypeError: '>' not supported between instances of 'str' and 'int'`.
+
+**Key Finding (Client Data Quality Note):**
+In the 7-record borehole sample, only `3` records are working (`12`, `"7"`, `15.5`), while `2` are missing (`None` and `""`), `1` is invalid (`-1`), and `1` is dry (`0`). Both missing entries and the negative yield need client verification, and the `"7"` record should be standardized from text to a numeric type to prevent downstream errors.
+
+![Day 24 Part C output](images/day24-part-c-output.png)
