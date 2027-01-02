@@ -78,3 +78,15 @@ Notebook: [day23-lists-loops.ipynb](day23-lists-loops.ipynb)
 In the 7-record borehole sample, only `3` records are working (`12`, `"7"`, `15.5`), while `2` are missing (`None` and `""`), `1` is invalid (`-1`), and `1` is dry (`0`). Both missing entries and the negative yield need client verification, and the `"7"` record should be standardized from text to a numeric type to prevent downstream errors.
 
 ![Day 24 Part C output](images/day24-part-c-output.png)
+
+## Day 25: Dictionaries, County Totals & Rejected Rows
+- Practiced dictionary lookups, `.get()` defaults, `.items()` / `.values()` loops, counting/totalling patterns, and handling missing data.
+- **Key findings:**
+  - Across the 7 Project 2 Join counties, **Kiambu** had the highest retention index (`1.032`) and **Busia** had the lowest (`0.488`).
+  - On the messy delivery records, accepted totals summed to **113 litres** (`Nyeri: 65`, `Kitui: 18`, `Busia: 30`), but **Busia's total is incomplete** because one Busia row had missing (`None`) litres.
+- **Rejection rules (Part C):**
+  - Clean county names with `.strip().title()`.
+  - Reject empty county names (`missing county`), `None` litres (`missing litres`), and litres `<= 0` (`non-positive litres`).
+  - Log rejected rows with their reasons instead of defaulting missing values to `0`.
+
+![Day 25 Part C county totals](images/day25-county-totals.png)
